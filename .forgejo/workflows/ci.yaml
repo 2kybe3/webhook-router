@@ -10,7 +10,7 @@ jobs:
   lint-and-build:
     runs-on: self-hosted
     container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest@sha256:6059c70f72c6b5b2514a38d8c0c6808cf1e5e30e750fd847811e8466a08a7858
+      image: ghcr.io/catthehacker/ubuntu:act-latest@sha256:56b783ee801cafa8461172f811f43e42bd284151c16338b3f13d1ea889ba8277
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
