@@ -1,4 +1,4 @@
-use std::{collections::HashMap, fs, path::Path};
+use std::{collections::HashMap, fs, net::IpAddr, path::Path};
 
 use anyhow::{Context, anyhow, bail};
 use mlua::LuaSerdeExt;
@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Config {
-    pub ip: String,
+    pub ip: IpAddr,
     pub port: u16,
 
     pub webhooks: HashMap<String, Webhook>,
@@ -320,7 +320,7 @@ mod tests {
         webhooks.insert("a".to_string(), test_webhook("a"));
         webhooks.insert("b".to_string(), test_webhook("b"));
         let config = Config {
-            ip: "0.0.0.0".to_string(),
+            ip: "0.0.0.0".into(),
             port: 3000,
             webhooks,
             inputs: {
@@ -362,7 +362,7 @@ mod tests {
         webhooks.insert("a".to_string(), test_webhook("a"));
         webhooks.insert("b".to_string(), test_webhook("b"));
         let config = Config {
-            ip: "0.0.0.0".to_string(),
+            ip: "0.0.0.0".into(),
             port: 3000,
             webhooks,
             inputs: {
@@ -404,7 +404,7 @@ mod tests {
         webhooks.insert("a".to_string(), test_webhook("a"));
         webhooks.insert("b".to_string(), test_webhook("b"));
         let config = Config {
-            ip: "0.0.0.0".to_string(),
+            ip: "0.0.0.0".into(),
             port: 3000,
             webhooks,
             inputs: {
@@ -460,7 +460,7 @@ mod tests {
         );
 
         let config = Config {
-            ip: "0.0.0.0".to_string(),
+            ip: "0.0.0.0".into(),
             port: 3000,
             webhooks,
             inputs: HashMap::new(),
@@ -489,7 +489,7 @@ mod tests {
         webhooks.insert("b".to_string(), test_webhook("b"));
         webhooks.insert("c".to_string(), test_webhook("c"));
         let config = Config {
-            ip: "0.0.0.0".to_string(),
+            ip: "0.0.0.0".into(),
             port: 3000,
             webhooks,
             inputs: {

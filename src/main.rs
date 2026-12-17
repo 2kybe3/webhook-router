@@ -228,7 +228,7 @@ pub async fn main() -> anyhow::Result<()> {
         return Ok(());
     }
 
-    let bind = (config.ip.clone(), config.port);
+    let bind = (config.ip, config.port);
 
     let app = Router::new()
         .route("/webhook", post(webhook_handler))
