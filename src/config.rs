@@ -296,6 +296,8 @@ impl Config {
 
 #[cfg(test)]
 mod tests {
+    use std::net::Ipv6Addr;
+
     use super::*;
 
     fn test_webhook(name: &str) -> Webhook {
@@ -320,7 +322,7 @@ mod tests {
         webhooks.insert("a".to_string(), test_webhook("a"));
         webhooks.insert("b".to_string(), test_webhook("b"));
         let config = Config {
-            ip: "0.0.0.0".into(),
+            ip: IpAddr::V6(Ipv6Addr::UNSPECIFIED),
             port: 3000,
             webhooks,
             inputs: {
@@ -362,7 +364,7 @@ mod tests {
         webhooks.insert("a".to_string(), test_webhook("a"));
         webhooks.insert("b".to_string(), test_webhook("b"));
         let config = Config {
-            ip: "0.0.0.0".into(),
+            ip: IpAddr::V6(Ipv6Addr::UNSPECIFIED),
             port: 3000,
             webhooks,
             inputs: {
@@ -404,7 +406,7 @@ mod tests {
         webhooks.insert("a".to_string(), test_webhook("a"));
         webhooks.insert("b".to_string(), test_webhook("b"));
         let config = Config {
-            ip: "0.0.0.0".into(),
+            ip: IpAddr::V6(Ipv6Addr::UNSPECIFIED),
             port: 3000,
             webhooks,
             inputs: {
@@ -460,7 +462,7 @@ mod tests {
         );
 
         let config = Config {
-            ip: "0.0.0.0".into(),
+            ip: IpAddr::V6(Ipv6Addr::UNSPECIFIED),
             port: 3000,
             webhooks,
             inputs: HashMap::new(),
@@ -489,7 +491,7 @@ mod tests {
         webhooks.insert("b".to_string(), test_webhook("b"));
         webhooks.insert("c".to_string(), test_webhook("c"));
         let config = Config {
-            ip: "0.0.0.0".into(),
+            ip: IpAddr::V6(Ipv6Addr::UNSPECIFIED),
             port: 3000,
             webhooks,
             inputs: {
